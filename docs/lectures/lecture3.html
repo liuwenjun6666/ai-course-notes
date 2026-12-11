@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第三讲：Codex 的应用</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">AI<span>应用</span> · 课程笔记</a>
+      <a href="../index.html">首页</a>
+      <a href="lecture1.html">第一讲</a>
+      <a href="lecture2.html">第二讲</a>
+      <a class="active" href="lecture3.html">第三讲</a>
+      <a href="../notes.html">我的笔记</a>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <div class="breadcrumb"><a href="../index.html">首页</a> / 第三讲</div>
+    <h1>第三讲 · Codex 的应用</h1>
+    <p class="lead">Codex 不只是“聊天工具”，而是一个能读写代码、执行命令、完成整段任务的编程智能体。这一讲学习如何把它用在真实项目里。</p>
+
+    <h2>1. Codex 能做什么</h2>
+    <p>写新功能、定位并修复 Bug、重构代码、解释陌生代码、补充测试与文档、搭建网站、处理数据、写自动化脚本。你描述目标，它负责执行，并在关键节点向你确认。</p>
+
+    <h2>2. 高效工作流</h2>
+    <h3>第一步：把需求说清楚</h3>
+    <p>告诉 Codex 目标、约束和验收标准。比如：“做一个课程笔记网站，包含三讲内容和可以增删改查的笔记页。”需求越具体，结果越接近预期。</p>
+    <h3>第二步：让它动手，你审查</h3>
+    <p>Codex 会创建文件、运行命令。你要做的是阅读改动、运行测试、检查是否符合预期，而不是盲点“继续”。</p>
+    <h3>第三步：验证与迭代</h3>
+    <p>发现不对就继续描述问题，让 Codex 修复，直到通过测试。每一次迭代都更接近目标。</p>
+
+    <h2>3. 写好提示词的技巧</h2>
+    <p>给上下文：项目结构、技术栈、已有约定；给例子：希望的输出长什么样；分步骤：复杂任务拆成小任务；明确边界：哪些文件不能动、哪些行为要禁止。</p>
+
+    <h2>4. 一个完整案例：本网站</h2>
+    <p>这个笔记网站就是 Codex 的一个应用实例：先确定“公网可访问 + 三讲内容 + 可添加笔记”的需求，再让它生成页面和接口，最后通过隧道发布到公网。你在“我的笔记”里写下的内容，就是这套应用正在工作的证明。</p>
+
+    <div class="callout">
+      <p><strong>本讲小结：</strong>Codex 的价值来自“明确需求 + 人工审查 + 持续迭代”。把它当作能执行任务的协作者，而不是一键魔法。</p>
+    </div>
+
+    <section class="notes-section" id="lecture-notes" data-lecture="3">
+      <h2>本讲笔记</h2>
+      <form class="form" id="lecture-note-form">
+        <input id="lecture-note-title" type="text" maxlength="200" placeholder="标题（可选）">
+        <textarea id="lecture-note-content" maxlength="20000" placeholder="记录你的 Codex 使用心得或项目想法……"></textarea>
+        <div class="form-actions">
+          <button type="submit">添加笔记</button>
+        </div>
+      </form>
+      <div class="note-list" id="lecture-note-list"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">人工智能应用课程笔记 · 第三讲</div>
+  </footer>
+
+  <script>window.AI_NOTES_STATIC = true;</script>
+  <script src="../app.js"></script>
+</body>
+</html>

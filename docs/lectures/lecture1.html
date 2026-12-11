@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一讲：人工智能的介绍</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">AI<span>应用</span> · 课程笔记</a>
+      <a href="../index.html">首页</a>
+      <a class="active" href="lecture1.html">第一讲</a>
+      <a href="lecture2.html">第二讲</a>
+      <a href="lecture3.html">第三讲</a>
+      <a href="../notes.html">我的笔记</a>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <div class="breadcrumb"><a href="../index.html">首页</a> / 第一讲</div>
+    <h1>第一讲 · 人工智能的介绍</h1>
+    <p class="lead">这一讲建立对人工智能的整体认知：它是什么、如何发展到今天，以及理解后续内容所需的基本概念。</p>
+
+    <h2>1. 什么是人工智能</h2>
+    <p>人工智能（Artificial Intelligence，AI）是让计算机完成原本需要人类智能才能完成的任务：理解语言、识别图像、做决策、创作内容等。它不是一个单一技术，而是一整套思想与方法的集合。</p>
+
+    <h2>2. 从规则到大模型</h2>
+    <h3>早期：规则系统</h3>
+    <p>早期的 AI 依赖人类手工编写的规则，比如“如果体温超过 38 度，就提示发烧”。规则系统可解释性强，但很难覆盖复杂多变的现实世界。</p>
+    <h3>机器学习：从数据中学习</h3>
+    <p>机器学习（Machine Learning）不再让人写死规则，而是让模型从大量数据中自动发现规律。常见任务包括分类、回归、聚类等。</p>
+    <h3>深度学习：更强的表达力</h3>
+    <p>深度学习（Deep Learning）使用多层神经网络，擅长处理图像、语音和自然语言等非结构化数据，是当前 AI 繁荣的技术基础。</p>
+    <h3>大模型与生成式 AI</h3>
+    <p>近几年的大语言模型（LLM）通过海量文本训练，掌握了语言规律和大量知识，能对话、写作、编程。生成式 AI 则进一步能生成文本、图片、音频、视频和代码。</p>
+
+    <h2>3. 几个必须知道的概念</h2>
+    <h3>模型与参数</h3>
+    <p>模型可以理解为“学会了规律的程序文件”，参数（Parameters）是模型内部可调整的数值。参数越多，模型容量通常越大，对算力的要求也越高。</p>
+    <h3>训练与推理</h3>
+    <p>训练（Training）是用大量数据和算力让模型学习；推理（Inference）是训练好的模型回答问题的过程。日常使用大模型，消耗的是推理算力。</p>
+    <h3>提示词</h3>
+    <p>提示词（Prompt）是你发给模型的指令或上下文。同样一个模型，提示词写得好不好，结果差别会很大。</p>
+
+    <h2>4. 常见应用场景</h2>
+    <p>智能客服、辅助写作、代码生成、数据分析、图像生成、语音助手、教育辅导……几乎每个行业都在探索用 AI 提效。</p>
+
+    <div class="callout">
+      <p><strong>本讲小结：</strong>AI 的核心是“让计算机从数据中学到能力”。理解模型、训练、推理、提示词这几个词，就能顺利进入后面的动手环节。</p>
+    </div>
+
+    <section class="notes-section" id="lecture-notes" data-lecture="1">
+      <h2>本讲笔记</h2>
+      <form class="form" id="lecture-note-form">
+        <input id="lecture-note-title" type="text" maxlength="200" placeholder="标题（可选）">
+        <textarea id="lecture-note-content" maxlength="20000" placeholder="记录你对第一讲的理解或疑问……"></textarea>
+        <div class="form-actions">
+          <button type="submit">添加笔记</button>
+        </div>
+      </form>
+      <div class="note-list" id="lecture-note-list"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">人工智能应用课程笔记 · 第一讲</div>
+  </footer>
+
+  <script>window.AI_NOTES_STATIC = true;</script>
+  <script src="../app.js"></script>
+</body>
+</html>

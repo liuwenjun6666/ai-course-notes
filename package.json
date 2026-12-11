@@ -1,0 +1,14 @@
+{
+  "name": "ai-course-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "人工智能应用课程笔记网站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:pages": "node build-pages.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

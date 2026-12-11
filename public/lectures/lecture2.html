@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第二讲：DeepSeek 部署到 Codex + GitHub 使用</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">AI<span>应用</span> · 课程笔记</a>
+      <a href="/">首页</a>
+      <a href="/lectures/lecture1.html">第一讲</a>
+      <a class="active" href="/lectures/lecture2.html">第二讲</a>
+      <a href="/lectures/lecture3.html">第三讲</a>
+      <a href="/notes.html">我的笔记</a>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <div class="breadcrumb"><a href="/">首页</a> / 第二讲</div>
+    <h1>第二讲 · DeepSeek 部署到 Codex + GitHub 使用</h1>
+    <p class="lead">这一讲把两条主线合在一起：把 DeepSeek 作为模型后端接入 Codex，同时学会用 Git 和 GitHub 管理、协作代码。</p>
+
+    <h2>1. 认识 DeepSeek</h2>
+    <p>DeepSeek 是开源的大语言模型系列，以较强的推理和编程能力、较低的调用成本著称。使用它主要有两种方式：</p>
+    <h3>方式一：官方 API</h3>
+    <p>注册后获取 API Key，直接调用云端模型，无需自己准备显卡。优点是省事、稳定；缺点是会产生按量费用，且需要联网。</p>
+    <h3>方式二：本地部署</h3>
+    <p>通过 <code>Ollama</code>、<code>LM Studio</code> 或 <code>vLLM</code> 在本地运行模型。优点是数据不出本机、可离线使用；缺点是对内存和显卡有一定要求。</p>
+    <pre><code># 以 Ollama 为例
+ollama pull deepseek-r1:7b
+ollama run deepseek-r1:7b</code></pre>
+
+    <h2>2. 把 DeepSeek 接入 Codex</h2>
+    <p>Codex 的编程智能体通过 OpenAI 兼容接口与模型通信，因此只要把 DeepSeek 的接口地址和密钥配置好，Codex 就能“用 DeepSeek 的大脑”来工作。</p>
+    <h3>使用官方 API 时的配置</h3>
+    <pre><code>export OPENAI_BASE_URL=https://api.deepseek.com
+export OPENAI_API_KEY=你的DeepSeek密钥
+codex</code></pre>
+    <h3>使用本地 Ollama 时的配置</h3>
+    <pre><code>export OPENAI_BASE_URL=http://localhost:11434/v1
+export OPENAI_API_KEY=ollama
+codex</code></pre>
+    <div class="callout">
+      <p><strong>提示：</strong>在 Windows 的 PowerShell 中设置环境变量用 <code>$env:OPENAI_BASE_URL="..."</code>；也可以写进 Codex 的配置文件，避免每次重复设置。</p>
+    </div>
+
+    <h2>3. Git 与 GitHub 基础</h2>
+    <h3>Git 是什么</h3>
+    <p>Git 是分布式版本控制系统，记录代码的每一次变更。GitHub 是托管 Git 仓库的在线平台，适合备份、分享和多人协作。</p>
+    <h3>一次最小协作流程</h3>
+    <pre><code>git init                      # 初始化仓库
+git add .                     # 暂存所有改动
+git commit -m "first commit"  # 提交一次变更
+git branch -M main            # 把主分支命名为 main
+git remote add origin https://github.com/你的用户名/仓库名.git
+git push -u origin main       # 推送到 GitHub</code></pre>
+    <h3>日常更新</h3>
+    <pre><code>git add .
+git commit -m "更新课程笔记"
+git push</code></pre>
+    <h3>协作</h3>
+    <p>在团队中通常先 <code>fork</code> 或 <code>clone</code> 仓库，新建分支开发，再发起 <code>Pull Request</code> 让代码被审查后合并。</p>
+
+    <h2>4. 结合实战：让 Codex + DeepSeek 写代码并提交</h2>
+    <p>一个典型工作流是：用中文描述需求 → Codex（由 DeepSeek 驱动）生成并修改代码 → 你审查、测试 → 用 Git 提交、推送到 GitHub。这样从“想”到“上线”的链路就完整了。</p>
+
+    <section class="notes-section" id="lecture-notes" data-lecture="2">
+      <h2>本讲笔记</h2>
+      <form class="form" id="lecture-note-form">
+        <input id="lecture-note-title" type="text" maxlength="200" placeholder="标题（可选）">
+        <textarea id="lecture-note-content" maxlength="20000" placeholder="记录你的部署步骤、命令或踩坑经验……"></textarea>
+        <div class="form-actions">
+          <button type="submit">添加笔记</button>
+        </div>
+      </form>
+      <div class="note-list" id="lecture-note-list"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">人工智能应用课程笔记 · 第二讲</div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

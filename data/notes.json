@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sample1",
+    "title": "欢迎使用课程笔记",
+    "content": "这是一条示例笔记。点击右上角“我的笔记”，你可以新增、编辑或删除自己的笔记内容。",
+    "lecture": "",
+    "createdAt": 1733900000000,
+    "updatedAt": 1733900000000
+  },
+  {
+    "id": "mxiz3fjbs7vfvq",
+    "title": "test",
+    "content": "测试一下记笔记的功能",
+    "lecture": "",
+    "createdAt": 1796992765031,
+    "updatedAt": 1796992765031
+  }
+]
